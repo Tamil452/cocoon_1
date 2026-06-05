@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocoon Training Academy — Zumba & Silambam</title>
+  <meta name="description" content="Cocoon Training Academy — Where ancient Silambam meets modern Zumba. Transform your body, honour your culture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+  <div id="cursor"></div>
+
+  <!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <ellipse cx="18" cy="18" rx="13" ry="8" stroke="#C9A84C" stroke-width="1.5"/>
+          <ellipse cx="18" cy="18" rx="7" ry="13" stroke="#C9A84C" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3" fill="#C9A84C"/>
+        </svg>
+        <div class="logo-words">
+          <span class="logo-top">COCOON</span>
+          <span class="logo-bot">TRAINING ACADEMY</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#classes">Classes</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-cta">Join Now</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="drawer" id="drawer">
+    <button class="drawer-close" id="drawerClose">✕</button>
+    <ul>
+      <li><a href="#about"    onclick="closeDrawer()">About</a></li>
+      <li><a href="#classes"  onclick="closeDrawer()">Classes</a></li>
+      <li><a href="#schedule" onclick="closeDrawer()">Schedule</a></li>
+      <li><a href="#coaches"  onclick="closeDrawer()">Coaches</a></li>
+      <li><a href="#pricing"  onclick="closeDrawer()">Pricing</a></li>
+      <li><a href="#contact"  onclick="closeDrawer()">Contact</a></li>
+      <li><a href="#contact"  onclick="closeDrawer()" class="drawer-cta">Join Now</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg-lines">
+      <div class="bg-line"></div><div class="bg-line"></div>
+      <div class="bg-line"></div><div class="bg-line"></div>
+    </div>
+
+    <div class="hero-left">
+      <p class="hero-eyebrow">Est. 2014 · Coimbatore</p>
+      <h1 class="hero-h1">
+        Dance.<br/>
+        <em>Fight.</em><br/>
+        Transform.
+      </h1>
+      <p class="hero-desc">
+        Cocoon Training Academy unites the ancient power of
+        <strong>Silambam</strong> — Tamil Nadu's 3,000-year-old martial art —
+        with the vibrant energy of <strong>Zumba</strong> fitness.
+      </p>
+      <div class="hero-btns">
+        <a href="#classes" class="btn-gold">Explore Classes</a>
+        <a href="#about"   class="btn-ghost-gold">Our Story ↓</a>
+      </div>
+      <div class="hero-strip">
+        <div class="strip-item">
+          <span class="strip-num" data-target="800">0</span><span class="strip-suf">+</span>
+          <p>Students</p>
+        </div>
+        <div class="strip-div"></div>
+        <div class="strip-item">
+          <span class="strip-num" data-target="10">0</span><span class="strip-suf">+</span>
+          <p>Years</p>
+        </div>
+        <div class="strip-div"></div>
+        <div class="strip-item">
+          <span class="strip-num" data-target="25">0</span><span class="strip-suf">+</span>
+          <p>Awards</p>
+        </div>
+        <div class="strip-div"></div>
+        <div class="strip-item">
+          <span class="strip-num" data-target="15">0</span><span class="strip-suf">+</span>
+          <p>Coaches</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-img-top reveal-img" id="heroImgTop">
+        <img src="images/zumba_class.png" alt="Zumba at Cocoon Academy" />
+        <div class="img-tag">💃 Zumba</div>
+      </div>
+      <div class="hero-img-bot reveal-img" id="heroImgBot">
+        <img src="images/silambam_class.png" alt="Silambam at Cocoon Academy" />
+        <div class="img-tag">🥢 Silambam</div>
+      </div>
+      <div class="hero-line-deco"></div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ MARQUEE ═══════════════════════════════ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>ZUMBA</span><span class="m-dot">◆</span>
+      <span>SILAMBAM</span><span class="m-dot">◆</span>
+      <span>ZUMBA KIDS</span><span class="m-dot">◆</span>
+      <span>ZUMBA GOLD</span><span class="m-dot">◆</span>
+      <span>SELF DEFENCE</span><span class="m-dot">◆</span>
+      <span>COMPETITION</span><span class="m-dot">◆</span>
+      <span>ZUMBA</span><span class="m-dot">◆</span>
+      <span>SILAMBAM</span><span class="m-dot">◆</span>
+      <span>ZUMBA KIDS</span><span class="m-dot">◆</span>
+      <span>ZUMBA GOLD</span><span class="m-dot">◆</span>
+      <span>SELF DEFENCE</span><span class="m-dot">◆</span>
+      <span>COMPETITION</span><span class="m-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section class="section about-sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-imgs reveal-left">
+          <div class="a-img-main">
+            <img src="images/silambam_class.png" alt="Silambam training" />
+          </div>
+          <div class="a-img-side">
+            <img src="images/zumba_class.png" alt="Zumba class" />
+          </div>
+          <div class="a-badge">
+            <div class="badge-year">10+</div>
+            <div class="badge-label">Years of Excellence</div>
+          </div>
+        </div>
+
+        <div class="about-text reveal-right">
+          <p class="sec-eyebrow">Our Story</p>
+          <h2 class="sec-h2">Where Ancient<br/><em>Meets Modern</em></h2>
+          <p class="sec-p">
+            Founded in 2014, Cocoon Training Academy was built on one belief — that the
+            discipline of Tamil Nadu's ancient martial arts and the joyful energy of dance
+            fitness together create something extraordinary: a complete human transformation.
+          </p>
+          <p class="sec-p">
+            Our Silambam program is a living tradition passed down through generations.
+            Our Zumba program brings world-class dance fitness to every age group.
+            Together, they forge confident, disciplined, joyful human beings.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-icon">⚔️</div>
+              <div>
+                <h4>Ancient Silambam</h4>
+                <p>3,000-year-old Tamil martial art preserved with pride</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">💃</div>
+              <div>
+                <h4>Zumba Fitness</h4>
+                <p>International certified dance fitness for all ages</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🏆</div>
+              <div>
+                <h4>Champion Culture</h4>
+                <p>25+ national & state awards and counting</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CLASSES ═══════════════════════════════ -->
+  <section class="section classes-sec" id="classes">
+    <div class="wrap">
+      <div class="sec-head reveal-up">
+        <p class="sec-eyebrow">What We Teach</p>
+        <h2 class="sec-h2">Choose Your <em>Path</em></h2>
+        <p class="sec-sub">Two disciplines. One extraordinary transformation.</p>
+      </div>
+
+      <div class="class-duo">
+        <!-- ZUMBA -->
+        <div class="class-card reveal-left" id="zumbaCard">
+          <div class="cc-img">
+            <img src="images/zumba_class.png" alt="Zumba" />
+            <div class="cc-overlay"></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-num">01</div>
+            <h3 class="cc-title">Zumba Fitness</h3>
+            <p class="cc-desc">
+              International Latin dance fitness that burns 400–600 calories per session
+              while feeling like a celebration. Certified instructors. All ages welcome.
+            </p>
+            <ul class="cc-list">
+              <li>Zumba Fitness (All levels)</li>
+              <li>Zumba Kids — Age 5 to 12</li>
+              <li>Zumba Gold — Seniors</li>
+              <li>Instructor Certification</li>
+            </ul>
+            <a href="#contact" class="btn-gold">Join Zumba →</a>
+          </div>
+        </div>
+
+        <!-- SILAMBAM -->
+        <div class="class-card reveal-right" id="silambamCard">
+          <div class="cc-img">
+            <img src="images/silambam_class.png" alt="Silambam" />
+            <div class="cc-overlay"></div>
+          </div>
+          <div class="cc-body">
+            <div class="cc-num">02</div>
+            <h3 class="cc-title">Silambam</h3>
+            <p class="cc-desc">
+              Tamil Nadu's ancient bamboo staff martial art — 3,000 years of tradition
+              taught by championship-level Gurus. Builds strength, agility, and cultural pride.
+            </p>
+            <ul class="cc-list">
+              <li>Foundation to Advanced levels</li>
+              <li>Competition & belt grading</li>
+              <li>Self-defence modules</li>
+              <li>Cultural performance training</li>
+            </ul>
+            <a href="#contact" class="btn-gold">Join Silambam →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub programs row -->
+      <div class="sub-row reveal-up">
+        <div class="sub-tile">
+          <span>🏅</span>
+          <h4>Championship Prep</h4>
+          <p>State & national competition training</p>
+        </div>
+        <div class="sub-tile">
+          <span>👨‍👩‍👧</span>
+          <h4>Family Batches</h4>
+          <p>Train together — parents & children</p>
+        </div>
+        <div class="sub-tile">
+          <span>🎭</span>
+          <h4>Cultural Performances</h4>
+          <p>Events, festivals & school shows</p>
+        </div>
+        <div class="sub-tile">
+          <span>⚡</span>
+          <h4>Combo Program</h4>
+          <p>Zumba warm-up + Silambam power</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SCHEDULE ═══════════════════════════════ -->
+  <section class="section schedule-sec" id="schedule">
+    <div class="wrap">
+      <div class="sec-head reveal-up">
+        <p class="sec-eyebrow">Timetable</p>
+        <h2 class="sec-h2">Class <em>Schedule</em></h2>
+        <p class="sec-sub">Morning and evening batches every day</p>
+      </div>
+
+      <div class="day-row reveal-up">
+        <button class="day-btn active" data-day="0">Mon</button>
+        <button class="day-btn" data-day="1">Tue</button>
+        <button class="day-btn" data-day="2">Wed</button>
+        <button class="day-btn" data-day="3">Thu</button>
+        <button class="day-btn" data-day="4">Fri</button>
+        <button class="day-btn" data-day="5">Sat</button>
+        <button class="day-btn" data-day="6">Sun</button>
+      </div>
+
+      <div class="sch-grid" id="schGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ NUMBERS ═══════════════════════════════ -->
+  <div class="numbers-band">
+    <div class="numbers-inner">
+      <div class="num-item reveal-up">
+        <span class="num-val" data-target="500">0</span><span class="num-suf">+</span>
+        <p>Zumba Students</p>
+      </div>
+      <div class="num-div"></div>
+      <div class="num-item reveal-up">
+        <span class="num-val" data-target="300">0</span><span class="num-suf">+</span>
+        <p>Silambam Warriors</p>
+      </div>
+      <div class="num-div"></div>
+      <div class="num-item reveal-up">
+        <span class="num-val" data-target="25">0</span><span class="num-suf">+</span>
+        <p>Championships</p>
+      </div>
+      <div class="num-div"></div>
+      <div class="num-item reveal-up">
+        <span class="num-val" data-target="4.9">0</span><span class="num-suf">★</span>
+        <p>Google Rating</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ COACHES ═══════════════════════════════ -->
+  <section class="section coaches-sec" id="coaches">
+    <div class="wrap">
+      <div class="sec-head reveal-up">
+        <p class="sec-eyebrow">Our Masters</p>
+        <h2 class="sec-h2">Meet the <em>Coaches</em></h2>
+      </div>
+
+      <div class="coaches-grid">
+        <div class="coach-card reveal-up" data-delay="0">
+          <div class="coach-icon">💃</div>
+          <div class="coach-body">
+            <h4>Lakshmi Priya</h4>
+            <span class="coach-role">Head Zumba Instructor</span>
+            <p>Licensed Zumba Education Specialist. 8+ years. Former national classical dancer. Trained 500+ students across all age groups.</p>
+            <div class="coach-tags">
+              <span>ZES Certified</span><span>Salsa Expert</span><span>Kids Specialist</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-card reveal-up" data-delay="120">
+          <div class="coach-icon">🥢</div>
+          <div class="coach-body">
+            <h4>Muruganantham</h4>
+            <span class="coach-role">Chief Silambam Guru</span>
+            <p>4th-generation Silambam practitioner from Thanjavur. 3× State Champion. Dedicated to keeping this ancient art alive for future warriors.</p>
+            <div class="coach-tags">
+              <span>3× State Champion</span><span>4th Gen Guru</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-card reveal-up" data-delay="240">
+          <div class="coach-icon">🎵</div>
+          <div class="coach-body">
+            <h4>Divya Nair</h4>
+            <span class="coach-role">Zumba Gold & Kids</span>
+            <p>ACE-certified fitness trainer specialising in Zumba Gold for seniors and Zumba Kids. Known for her gentle, motivating approach.</p>
+            <div class="coach-tags">
+              <span>ACE Certified</span><span>Senior Specialist</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-card reveal-up" data-delay="360">
+          <div class="coach-icon">⚔️</div>
+          <div class="coach-body">
+            <h4>Karthikeyan</h4>
+            <span class="coach-role">Silambam & Self-Defence</span>
+            <p>National-level competitor and self-defence expert. Teaches advanced weapons forms, competition preparation and real-world defence.</p>
+            <div class="coach-tags">
+              <span>National Level</span><span>Advanced Weapons</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ -->
+  <section class="section testi-sec" id="testimonials">
+    <div class="wrap">
+      <div class="sec-head reveal-up">
+        <p class="sec-eyebrow">Student Stories</p>
+        <h2 class="sec-h2">What They <em>Say</em></h2>
+      </div>
+
+      <div class="testi-wrap">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="tq">"</div>
+            <p>"I joined Zumba thinking it was just dancing. Within 2 months, I lost 8 kgs and gained so much confidence. Lakshmi teacher's energy is just incredible — every class feels like a celebration!"</p>
+            <div class="ta">
+              <div class="ta-av">A</div>
+              <div><strong>Anitha Rajan</strong><span>Zumba Student, 2 years</span></div>
+              <div class="ta-stars">★★★★★</div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="tq">"</div>
+            <p>"My son started Silambam at age 8. He's now 12, competed at state level, and won gold. The discipline this art gave him is priceless. Guru Muruganantham is truly exceptional."</p>
+            <div class="ta">
+              <div class="ta-av">S</div>
+              <div><strong>Selvakumar V.</strong><span>Parent, Silambam</span></div>
+              <div class="ta-stars">★★★★★</div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="tq">"</div>
+            <p>"I was a complete beginner. The Cocoon team made me feel so welcome. I now attend 4 classes a week and have never been healthier or more disciplined. Best decision of my life!"</p>
+            <div class="ta">
+              <div class="ta-av">M</div>
+              <div><strong>Meenakshi T.</strong><span>Zumba + Silambam</span></div>
+              <div class="ta-stars">★★★★★</div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="tq">"</div>
+            <p>"As a working professional I needed stress relief and fitness. The Combo program — Zumba + Silambam — is perfect. I feel energised, disciplined, and mentally sharp every single day."</p>
+            <div class="ta">
+              <div class="ta-av">R</div>
+              <div><strong>Rajesh Kumar</strong><span>Combo Program</span></div>
+              <div class="ta-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-controls">
+          <button id="tPrev" class="t-btn" aria-label="Previous">‹</button>
+          <div class="t-dots" id="tDots"></div>
+          <button id="tNext" class="t-btn" aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PRICING ═══════════════════════════════ -->
+  <section class="section pricing-sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head reveal-up">
+        <p class="sec-eyebrow">Invest in Yourself</p>
+        <h2 class="sec-h2">Simple <em>Pricing</em></h2>
+        <p class="sec-sub">No hidden fees. Cancel anytime.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card reveal-up" data-delay="0">
+          <div class="pc-icon">💃</div>
+          <h3>Zumba Only</h3>
+          <div class="pc-price">
+            <span class="pc-cur">₹</span>
+            <span class="pc-amt">1,499</span>
+            <span class="pc-mo">/month</span>
+          </div>
+          <ul class="pc-list">
+            <li>3 classes per week</li>
+            <li>All skill levels</li>
+            <li>Live music sessions</li>
+            <li>Progress tracking</li>
+          </ul>
+          <a href="#contact" class="btn-ghost-gold">Get Started →</a>
+        </div>
+
+        <div class="price-card price-featured reveal-up" data-delay="150">
+          <div class="pc-badge">Most Popular</div>
+          <div class="pc-icon">⚡</div>
+          <h3>Combo Power</h3>
+          <div class="pc-price">
+            <span class="pc-cur">₹</span>
+            <span class="pc-amt">2,499</span>
+            <span class="pc-mo">/month</span>
+          </div>
+          <ul class="pc-list">
+            <li>Zumba 3 days/week</li>
+            <li>Silambam 3 days/week</li>
+            <li>1-on-1 mentor sessions</li>
+            <li>Competition training</li>
+            <li>Certificate on completion</li>
+          </ul>
+          <a href="#contact" class="btn-gold">Join Combo →</a>
+        </div>
+
+        <div class="price-card reveal-up" data-delay="300">
+          <div class="pc-icon">🥢</div>
+          <h3>Silambam Only</h3>
+          <div class="pc-price">
+            <span class="pc-cur">₹</span>
+            <span class="pc-amt">1,799</span>
+            <span class="pc-mo">/month</span>
+          </div>
+          <ul class="pc-list">
+            <li>3 classes per week</li>
+            <li>Belt grading system</li>
+            <li>Traditional techniques</li>
+            <li>Self-defence modules</li>
+          </ul>
+          <a href="#contact" class="btn-ghost-gold">Get Started →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section class="section contact-sec" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-left reveal-left">
+          <p class="sec-eyebrow">Get In Touch</p>
+          <h2 class="sec-h2">Start Your <em>Journey</em></h2>
+          <p class="sec-p">Book a free trial class. Our team will call you within 2 hours to confirm your slot and answer any questions.</p>
+
+          <div class="c-info-list">
+            <div class="c-info">
+              <div class="c-info-ic">📍</div>
+              <div>
+                <strong>Location</strong>
+                <p>No. 7, Arunachalam Street, Near Bus Stand, Coimbatore – 641001</p>
+              </div>
+            </div>
+            <div class="c-info">
+              <div class="c-info-ic">📞</div>
+              <div>
+                <strong>Phone</strong>
+                <p>+91 98430 12345</p>
+              </div>
+            </div>
+            <div class="c-info">
+              <div class="c-info-ic">🕐</div>
+              <div>
+                <strong>Hours</strong>
+                <p>Mon–Sat: 6 AM – 8 PM · Sun: 7 AM – 1 PM</p>
+              </div>
+            </div>
+            <div class="c-info">
+              <div class="c-info-ic">✉️</div>
+              <div>
+                <strong>Email</strong>
+                <p>info@cocoonacademy.in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right reveal-right">
+          <div class="form-card">
+            <h3>Book Free Trial</h3>
+            <form id="contactForm" onsubmit="submitForm(event)">
+              <div class="f-row">
+                <div class="f-grp">
+                  <label for="fn">First Name</label>
+                  <input id="fn" type="text" placeholder="Kavitha" required />
+                </div>
+                <div class="f-grp">
+                  <label for="ln">Last Name</label>
+                  <input id="ln" type="text" placeholder="Sundaram" required />
+                </div>
+              </div>
+              <div class="f-grp">
+                <label for="ph">Phone</label>
+                <input id="ph" type="tel" placeholder="+91 98430 12345" required />
+              </div>
+              <div class="f-grp">
+                <label for="cl">Class Interest</label>
+                <select id="cl" required>
+                  <option value="">Select a class...</option>
+                  <option>Zumba – Beginner</option>
+                  <option>Zumba – Intermediate / Advanced</option>
+                  <option>Zumba Kids (5–12 years)</option>
+                  <option>Zumba Gold (Seniors)</option>
+                  <option>Silambam – Foundation</option>
+                  <option>Silambam – Intermediate / Advanced</option>
+                  <option>Combo: Zumba + Silambam</option>
+                </select>
+              </div>
+              <div class="f-grp">
+                <label for="ag">Age Group</label>
+                <select id="ag">
+                  <option value="">Select...</option>
+                  <option>5–12 years</option>
+                  <option>13–17 years</option>
+                  <option>18–35 years</option>
+                  <option>35–55 years</option>
+                  <option>55+ years</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-gold" id="submitBtn" style="width:100%;justify-content:center;">
+                Book Free Class →
+              </button>
+            </form>
+            <div class="form-ok" id="formOk">
+              <div class="ok-icon">🦋</div>
+              <h4>You're In!</h4>
+              <p>We'll call within 2 hours to confirm your free trial. Your transformation begins now.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <ellipse cx="18" cy="18" rx="13" ry="8" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="18" cy="18" rx="7" ry="13" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="3" fill="#C9A84C"/>
+          </svg>
+          <div class="logo-words">
+            <span class="logo-top">COCOON</span>
+            <span class="logo-bot">TRAINING ACADEMY</span>
+          </div>
+        </a>
+        <p>Dance. Fight. Transform.<br/>Coimbatore's finest training academy.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="f-col">
+          <h5>Classes</h5>
+          <ul>
+            <li><a href="#">Zumba Fitness</a></li>
+            <li><a href="#">Zumba Kids</a></li>
+            <li><a href="#">Zumba Gold</a></li>
+            <li><a href="#">Silambam</a></li>
+            <li><a href="#">Combo Program</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h5>Academy</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Coaches</a></li>
+            <li><a href="#">Schedule</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">Free Trial</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Cocoon Training Academy, Coimbatore. All rights reserved.</p>
+      <div class="f-seals">
+        <span>🥋 Zumba Certified</span>
+        <span>🏅 State Champions</span>
+        <span>⭐ 4.9 Google</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
